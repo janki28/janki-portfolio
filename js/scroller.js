@@ -25,17 +25,19 @@
     </svg>`;
 
   /* ---------- eased page scrolling (one animation at a time) ---------- */
-  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  // ease-out: the page starts moving the instant you scroll, then settles softly (no slow wind-up)
+  const ease = (t) => 1 - Math.pow(1 - t, 3.2);
   const maxScroll = () => Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
   const jump = (y) => window.scrollTo({ top: y, left: 0, behavior: "instant" });
-  let anim = 0;
+  let anim = 0, target = 0;
   const root = document.documentElement;
   function stop() { if (anim) { cancelAnimationFrame(anim); anim = 0; } root.classList.remove("is-gliding"); }
   function smoothScrollTo(y, ms, done) {
     stop();
     const from = window.scrollY, to = Math.min(Math.max(y, 0), maxScroll()), d = to - from;
+    target = to;
     if (Math.abs(d) < 1 || reduce.matches) { jump(to); root.classList.remove("is-gliding"); if (done) done(); return; }
-    const dur = ms || Math.min(1300, Math.max(650, 420 + Math.abs(d) * 0.35));
+    const dur = ms || Math.min(1100, Math.max(520, 380 + Math.abs(d) * 0.3));
     const t0 = performance.now();
     root.classList.add("is-gliding");             // touch snapping waits until the glide is over
     const step = (now) => {
@@ -49,6 +51,7 @@
   window.smoothScrollTo = smoothScrollTo;
   window.stopSmoothScroll = stop;
   window.isSmoothScrolling = () => anim !== 0;
+  window.smoothScrollTarget = () => (anim ? target : window.scrollY);
   // a person grabbing the page (touch, scrollbar, middle click) always wins over an animation
   ["touchstart", "mousedown"].forEach((ev) => window.addEventListener(ev, (e) => { if (!e.target.closest || !e.target.closest(".to-top, .scroll-track")) stop(); }, { passive: true }));
 

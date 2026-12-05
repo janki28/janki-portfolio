@@ -10,7 +10,6 @@
   const main = document.querySelector("main");
   if (!main) return;
 
-  const QUIET = 170;        // ms of wheel silence that ends one gesture (swallows trackpad momentum)
   const NEAR = 6;           // px: "already here"
   const maxScroll = () => Math.max(document.documentElement.scrollHeight - window.innerHeight, 0);
   const absTop = (el) => el.getBoundingClientRect().top + window.scrollY;
@@ -38,21 +37,22 @@
     return clean.filter((y, i) => i === 0 || y - clean[i - 1] > 40);
   }
 
-  let locked = false, lastWheel = 0, queued = 0;
-  const busy = () => window.isSmoothScrolling();   // false again if the glide finished or the visitor grabbed the page
+  // gesture tracking: one gesture = one step. A gesture ends after a short pause, or when a fresh swipe
+  // starts (the wheel deltas jump up again instead of dying away like trackpad momentum does)
+  const GAP = 120;
+  let lastWheel = 0, lastAbs = 0, stepAt = 0, used = false;
+  const busy = () => window.isSmoothScrolling();
 
   function go(dir) {
-    const y = window.scrollY, list = stops();
+    const from = busy() ? window.smoothScrollTarget() : window.scrollY;   // already gliding: chain from where it is heading
+    const list = stops();
     let to;
-    if (dir > 0) to = list.find((s) => s > y + NEAR);
-    else for (let i = list.length - 1; i >= 0; i--) if (list[i] < y - NEAR) { to = list[i]; break; }
+    if (dir > 0) to = list.find((s) => s > from + NEAR);
+    else for (let i = list.length - 1; i >= 0; i--) if (list[i] < from - NEAR) { to = list[i]; break; }
     if (to === undefined) return;
-    const d = Math.abs(to - y);
-    locked = true;   // the rest of this gesture (and its momentum) is spent on this one step
-    queued = 0;
-    window.smoothScrollTo(to, reduce.matches ? 0 : Math.min(1150, Math.max(720, 520 + d * 0.3)), () => {
-      if (queued) { const q = Math.sign(queued); queued -= q; const rest = queued; go(q); queued = rest; }   // wheel turns made during the glide: take those steps next
-    });
+    stepAt = performance.now();
+    const d = Math.abs(to - window.scrollY);
+    window.smoothScrollTo(to, reduce.matches ? 0 : Math.min(950, Math.max(560, 420 + d * 0.28)));
   }
 
   // is the wheel inside something that scrolls on its own (a gallery strip, a dialog)?
@@ -72,14 +72,12 @@
     if (document.querySelector("dialog[open], .lightbox.is-open")) return;
     if (ownScroller(e.target, e.deltaY)) return;
     e.preventDefault();
-    const now = performance.now(), gap = now - lastWheel;
-    lastWheel = now;
-    if (busy()) {
-      if (gap >= QUIET) { const d = e.deltaY > 0 ? 1 : -1; queued = Math.sign(queued) === -d ? d : Math.max(-3, Math.min(3, queued + d)); }
-      return;
-    }
-    if (locked) { if (gap < QUIET) return; locked = false; }
-    if (Math.abs(e.deltaY) < 2) return;
+    const now = performance.now(), abs = Math.abs(e.deltaY);
+    const fresh = now - lastWheel > GAP || (abs > lastAbs * 1.8 && abs > 14 && now - stepAt > 320);
+    lastWheel = now; lastAbs = abs;
+    if (fresh) used = false;
+    if (used || abs < 1) return;
+    used = true;                        // the rest of this gesture (and its momentum) is spent on this one step
     go(e.deltaY > 0 ? 1 : -1);
   }, { passive: false });
 
@@ -98,9 +96,9 @@
     if (!dir) return;
     if (e.key === " " && t && t.closest && t.closest("a, button")) return;  // space presses a focused button
     e.preventDefault();
-    if (!busy()) go(dir);
+    if (!e.repeat || !busy()) go(dir);
   });
 
   // after dragging the rose/owl, the next wheel turn starts a fresh step
-  window.addEventListener("scrollbar-release", () => { locked = false; });
+  window.addEventListener("scrollbar-release", () => { used = false; });
 })();

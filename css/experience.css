@@ -170,3 +170,26 @@
   .xp::before { content: ""; display: block; padding-top: 183.333%; }
   @media (max-width: 700px) { .xp::before { padding-top: 528.205%; } }
 }
+
+/* ---------- the bee / firefly resting on a polaroid after its flight ---------- */
+.pol-perch {
+  position: absolute; z-index: 3; top: 14px; right: -6px; width: 30%; max-width: 46px; aspect-ratio: 11 / 9;
+  pointer-events: none; opacity: 0; transform: translate(-40px, -150px) scale(2) rotate(-30deg);
+}
+.pol-perch svg { width: 100%; height: 100%; overflow: visible; }
+.pol-perch.is-landed { animation: perch-land 1.6s cubic-bezier(0.25, 0.8, 0.3, 1) forwards; }
+.pol-perch .xp-wing { animation: perch-wings 5s ease-in-out 1.6s infinite; }
+@keyframes perch-land {
+  0%   { opacity: 0; transform: translate(-40px, -150px) scale(2) rotate(-30deg); }
+  20%  { opacity: 1; }
+  65%  { transform: translate(6px, -14px) scale(1.08) rotate(8deg); }
+  82%  { transform: translate(-2px, 2px) scale(0.98) rotate(-3deg); }
+  100% { opacity: 1; transform: none; }
+}
+/* resting: wings mostly still, with a little flick now and then */
+@keyframes perch-wings { 0%, 86%, 100% { transform: scaleY(1); } 89% { transform: scaleY(0.7); } 92% { transform: scaleY(1); } 95% { transform: scaleY(0.75); } }
+[data-theme="dark"] .pol-perch .xp-lamp { animation: xp-pulse 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .pol-perch.is-landed { animation: none; opacity: 1; transform: none; }
+  .pol-perch .xp-wing { animation: none; }
+}

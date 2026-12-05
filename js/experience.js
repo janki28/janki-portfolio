@@ -9,7 +9,8 @@
   const cards = [...xp.querySelectorAll(".xp-card")];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const phone = window.matchMedia("(max-width: 700px)");
-  const HOLD = 0.3;   // share of each stretch spent resting at the last role before flying on
+  const HOLD = 0.3;
+  let landed = () => {};   // set below: the bee/firefly perches on a photo once it has flown off the path   // share of each stretch spent resting at the last role before flying on
 
   function timeline(svg) {
     const route = svg.querySelector(".xp-route-fg");
@@ -104,12 +105,13 @@
       let s = Math.min(1.6, Math.max(1, 0.8 / k)), o = 1;
       if (disp > lens[lastNode]) {
         const f = (disp - lens[lastNode]) / (total - lens[lastNode]);
-        const e = Math.max(0, (f - 0.45) / 0.55);
-        s *= 1 - 0.45 * e; o = 1 - e;
+        const e = Math.max(0, (f - 0.35) / 0.65);
+        s *= 1 - 0.65 * e; o = 1 - e * e;
       }
       traveler.setAttribute("transform", `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${(face * s).toFixed(3)} ${s.toFixed(3)}) rotate(${angle.toFixed(1)})`);
       traveler.style.opacity = o.toFixed(3);
       drawRoute(disp);
+      landed(disp >= total - 3);
 
       let current = -1;
       for (let i = 0; i < nodes.length; i++) if (disp >= lens[i + 1] - 10) current = i;
@@ -176,6 +178,22 @@
 
   // js/pager.js steps the page one role at a time using these positions
   xp.xpStops = () => { try { return active().stops(); } catch (e) { return null; } };
+
+  // after the traveler flies down out of the section, it lands small on one of the polaroids below
+  const perches = [...document.querySelectorAll(".pol-perch")];
+  if (perches.length) {
+    let done = false;
+    const inView = new Set();
+    landed = (d) => {
+      if (d === done) return;
+      done = d;
+      perches.forEach((p) => p.classList.toggle("is-landed", d && inView.has(p)));
+    };
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { inView.add(e.target); if (done) e.target.classList.add("is-landed"); }
+    }), { threshold: 0.5 });
+    perches.forEach((p) => io.observe(p));
+  }
 
   // touch screens: invisible snap points, so a swipe settles on each role instead of flying past it
   const touch = window.matchMedia("(hover: none) and (pointer: coarse)");

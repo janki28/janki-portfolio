@@ -7,7 +7,7 @@
 <meta name="description" content="Selected XR, WebXR, AR, VR and installation projects by Janki Patel.">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L0vLn8XIhZDRpUTTY1UAx1QXcjI+GWsI21G0WB/5Mg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L0vLn8XIhZDRpUTTY1UAx1QXcjI+GWsI21G0WB/5Mg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta property="og:type" content="website">
@@ -36,13 +36,6 @@
 </header>
 <main id="main" class="page">
   <h1 class="display page-title">Selected work.</h1>
-  <div class="filters" role="group" aria-label="Filter projects">
-    <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
-    <button class="chip" type="button" data-filter="xr" aria-pressed="false">XR</button>
-    <button class="chip" type="button" data-filter="installation" aria-pressed="false">Installation</button>
-    <button class="chip" type="button" data-filter="games" aria-pressed="false">Games</button>
-    <button class="chip" type="button" data-filter="web" aria-pressed="false">Web</button>
-  </div>
   <div class="work-grid">
     <a class="card" href="projects/sentient-xr.html" data-cat="xr web">
       <div class="card-media ph" data-label="Cover">
@@ -57,8 +50,8 @@
         <img src="assets/images/projects/playground/cover.jpg" alt="" loading="lazy" decoding="async">
         <span class="card-cta">View case study →</span>
       </div>
-      <h2 class="card-title">Playground</h2>
-      <p class="card-desc">360° projection-mapped immersive installation.</p>
+      <h2 class="card-title">The Playground</h2>
+      <p class="card-desc">A 360° immersive installation about how we experience time and play at different stages of life.</p>
     </a>
     <a class="card" href="projects/echoes-of-the-moon.html" data-cat="games xr">
       <div class="card-media ph" data-label="Cover">
@@ -66,7 +59,31 @@
         <span class="card-cta">View case study →</span>
       </div>
       <h2 class="card-title">Echoes of the Moon</h2>
-      <p class="card-desc">Audio-driven VR survival game in Unreal Engine 5 for Meta Quest.</p>
+      <p class="card-desc">Immersive VR gameplay where players navigate alien terrain through audio-triggered particle mapping.</p>
+    </a>
+    <a class="card" href="projects/illumina-vr.html" data-cat="xr games">
+      <div class="card-media ph" data-label="Cover">
+        <img src="assets/images/projects/illumina-vr/cover.jpg" alt="" loading="lazy" decoding="async">
+        <span class="card-cta">View case study →</span>
+      </div>
+      <h2 class="card-title">Illumina VR</h2>
+      <p class="card-desc">An interactive Unreal Engine 5 VR experience that previews a possible educational archive of stained glass history.</p>
+    </a>
+    <a class="card" href="projects/mimi.html" data-cat="film">
+      <div class="card-media ph" data-label="Cover">
+        <img src="assets/images/projects/mimi/cover.jpg" alt="" loading="lazy" decoding="async">
+        <span class="card-cta">View case study →</span>
+      </div>
+      <h2 class="card-title">Mimi</h2>
+      <p class="card-desc">A motion-capture film and virtual performance of the once-banned Taiwanese song Rainy Night Flower.</p>
+    </a>
+    <a class="card" href="projects/liminal-garden.html" data-cat="film">
+      <div class="card-media ph" data-label="Cover">
+        <img src="assets/images/projects/liminal-garden/cover.jpg" alt="" loading="lazy" decoding="async">
+        <span class="card-cta">View case study →</span>
+      </div>
+      <h2 class="card-title">The Liminal Garden</h2>
+      <p class="card-desc">A two-minute experimental short about a girl who becomes lucid inside her own dream.</p>
     </a>
     <a class="card" href="projects/fossil.html" data-cat="xr web">
       <div class="card-media ph" data-label="Cover">
@@ -84,21 +101,21 @@
       <h2 class="card-title">TwinXR</h2>
       <p class="card-desc">iPad AR demo built in Unity 6.</p>
     </a>
-    <a class="card" href="projects/mesa-digital-twin.html" data-cat="xr web">
+    <a class="card" href="projects/image-search.html" data-cat="web">
       <div class="card-media ph" data-label="Cover">
-        <img src="assets/images/projects/mesa-digital-twin/cover.jpg" alt="" loading="lazy" decoding="async">
+        <img src="assets/images/projects/image-search/cover.jpg" alt="" loading="lazy" decoding="async">
         <span class="card-cta">View case study →</span>
       </div>
-      <h2 class="card-title">Mesa Digital Twin</h2>
-      <p class="card-desc">Weather app built as a digital twin of Mesa, Arizona.</p>
+      <h2 class="card-title">Image Search</h2>
+      <p class="card-desc">A responsive image search website built on the Unsplash API, for finding free, high-resolution photos fast.</p>
     </a>
   </div>
 </main>
 <footer class="site-footer">
   <span>&copy; 2026 Janki Patel</span>
   <div class="footer-links">
-    <a href="https://linkedin.com/in/janki1028" rel="noopener">LinkedIn</a>
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=your@email.com" target="_blank" rel="noopener noreferrer">Gmail</a>
+    <a class="footer-icon" href="https://linkedin.com/in/janki1028" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><span class="icon-slot" data-label="in"><img src="assets/icons/linkedin.svg" alt="" data-fallback="assets/icons/linkedin.png"></span></a>
+    <a class="footer-icon" href="https://mail.google.com/mail/?view=cm&fs=1&to=your@email.com" target="_blank" rel="noopener noreferrer" aria-label="Gmail (opens in a new tab)" title="Gmail"><span class="icon-slot" data-label="@"><img src="assets/icons/gmail.svg" alt="" data-fallback="assets/icons/gmail.png"></span></a>
   </div>
 </footer>
 <script src="js/images.js" defer></script>
@@ -106,6 +123,5 @@
 <script src="js/cursor.js" defer></script>
 <script src="js/scroller.js" defer></script>
 <script src="js/responsive.js" defer></script>
-<script src="js/filter.js" defer></script>
 </body>
 </html>
