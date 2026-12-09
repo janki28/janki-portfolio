@@ -26,6 +26,7 @@
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
         const key = e.target.dataset.nav || e.target.id;
+        if (!links.some((l) => l.dataset.section === key)) return;   // e.g. the intro story: js/story.js handles it
         links.forEach((l) => {
           if (l.dataset.section === key) l.setAttribute("aria-current", "true");
           else l.removeAttribute("aria-current");
@@ -33,5 +34,16 @@
       });
     }, { rootMargin: "-45% 0px -45% 0px" });
     sections.forEach((s) => io2.observe(s));
+  }
+  // start the contact horizon animation when it comes into view
+  const hz = document.querySelector(".home-sec.contact-horizon");
+  if (hz) {
+    if (!("IntersectionObserver" in window)) hz.classList.add("in");
+    else {
+      const io3 = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { hz.classList.add("in"); io3.disconnect(); } });
+      }, { threshold: 0.25 });
+      io3.observe(hz);
+    }
   }
 })();

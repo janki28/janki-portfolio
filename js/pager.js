@@ -23,6 +23,8 @@
       const xp = sec.querySelector("[data-xp]");
       const xs = xp && xp.xpStops ? xp.xpStops() : null;
       out.push(top);
+      const ss = sec.storyStops ? sec.storyStops() : null;   // the Home intro: hero, then each project card
+      if (ss) { ss.forEach((y) => out.push(y)); continue; }
       if (xs) {
         xs.roles.forEach((y) => { if (y > top + 40) out.push(y); });   // roles already in place at the section top need no extra stop
         out.push(xs.end);
@@ -52,6 +54,13 @@
     if (to === undefined) return;
     stepAt = performance.now();
     const d = Math.abs(to - window.scrollY);
+    // inside the Home intro story: a slower, gentle in-and-out glide so each card change can be watched
+    const story = main.querySelector(".story.is-live");
+    const ss = story && story.storyStops ? story.storyStops() : null;
+    if (ss && to <= ss[ss.length - 1] + NEAR && from >= ss[0] - NEAR) {
+      window.smoothScrollTo(to, reduce.matches ? 0 : 1500, null, (t) => 0.5 - Math.cos(Math.PI * t) / 2);
+      return;
+    }
     window.smoothScrollTo(to, reduce.matches ? 0 : Math.min(950, Math.max(560, 420 + d * 0.28)));
   }
 

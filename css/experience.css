@@ -9,7 +9,7 @@
    - phone (700px and under): a 390 x 2060 canvas, path down the left edge, cards on the right
    ========================================================================== */
 .xp-section { position: relative; padding: 90px 0 calc(55vh + 100px); } /* blank space after the bee leaves, before the polaroids */
-.xp-title { padding: 0 var(--gutter); font-size: clamp(52px, 7vw, 80px); }
+.xp-title { padding: 0 var(--gutter); font-size: var(--fs-display); }
 
 .xp {
   --xp-future: #d0ccc4;
@@ -97,24 +97,24 @@
 .xp-card {
   position: absolute; top: var(--dt); width: 26.667%;
   padding: clamp(10px, calc(1.4 * var(--u)), 20px) clamp(12px, calc(1.53 * var(--u)), 22px);
-  border: 1px solid transparent; border-radius: 16px;
+  border: 1px solid transparent; border-radius: var(--r-card);
   transition: opacity 0.5s ease, transform 0.5s ease, background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
 }
 .xp-card.side-l { right: var(--dr); text-align: right; }
 .xp-card.side-r { left: var(--dl); }
 .xp.is-live .xp-card { opacity: 0; transform: translateY(14px); pointer-events: none; }
 .xp.is-live .xp-card.is-reached { opacity: 1; transform: none; pointer-events: auto; }
-.xp-card .xp-meta { font-size: clamp(11px, calc(0.97 * var(--u)), 14px); color: var(--muted); }
+.xp-card .xp-meta { font-size: var(--fs-14); color: var(--muted); }
 .xp-card h2 {
   margin-top: 4px; font-family: var(--serif); font-weight: 400;
-  font-size: clamp(19px, calc(2.08 * var(--u)), 30px); line-height: 1.1;
+  font-size: var(--fs-26); line-height: 1.1;
 }
-.xp-card .xp-org { margin-top: 6px; font-size: clamp(12px, calc(1.04 * var(--u)), 15px); }
-.xp-card .xp-loc { margin-top: 2px; font-size: clamp(11px, calc(0.97 * var(--u)), 14px); color: var(--muted); }
+.xp-card .xp-org { margin-top: 6px; font-size: var(--fs-16); }
+.xp-card .xp-loc { margin-top: 2px; font-size: var(--fs-14); color: var(--muted); }
 
 .xp-points { display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0; transition: grid-template-rows 0.45s ease, opacity 0.35s ease, margin-top 0.45s ease; }
 .xp-points ul { min-height: 0; overflow: hidden; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.xp-points li { display: flex; gap: 10px; font-size: clamp(12px, calc(0.97 * var(--u)), 14px); line-height: 1.45; color: var(--ink-soft); }
+.xp-points li { display: flex; gap: 10px; font-size: var(--fs-14); line-height: 1.45; color: var(--ink-soft); }
 .xp-points li::before {
   content: ""; flex: none; width: 8px; height: 9px; margin-top: 0.42em; background: var(--xp-cell-line);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
@@ -144,7 +144,7 @@
 /* ---------- phone ---------- */
 @media (max-width: 700px) {
   .xp-section { padding-top: 56px; }
-  .xp-title { font-size: 44px; }
+  .xp-title { font-size: var(--fs-44); }
   .xp { aspect-ratio: 390 / 2060; max-width: 520px; --u: min(1vw, 5.2px); overflow-x: hidden; }
   .xp-svg--d { display: none; }
   .xp-svg--m { display: block; }
@@ -152,13 +152,13 @@
 
   .xp-card, .xp-card.side-l, .xp-card.side-r {
     top: var(--pt); left: 34.6%; right: auto; width: 63%; text-align: left;
-    padding: 12px 14px; border-radius: 14px;
+    padding: 12px 14px; border-radius: var(--r-card);
   }
-  .xp-card .xp-meta { font-size: clamp(11px, calc(3.1 * var(--u)), 13px); }
-  .xp-card h2 { font-size: clamp(21px, calc(6.4 * var(--u)), 28px); }
-  .xp-card .xp-org { font-size: clamp(13px, calc(3.6 * var(--u)), 15px); }
-  .xp-card .xp-loc { font-size: clamp(12px, calc(3.3 * var(--u)), 14px); }
-  .xp-points li, .xp-card.side-l .xp-points li { font-size: clamp(12px, calc(3.3 * var(--u)), 14px); flex-direction: row; text-align: left; }
+  .xp-card .xp-meta { font-size: var(--fs-12); }
+  .xp-card h2 { font-size: var(--fs-22); }
+  .xp-card .xp-org { font-size: var(--fs-14); }
+  .xp-card .xp-loc { font-size: var(--fs-12); }
+  .xp-points li, .xp-card.side-l .xp-points li { font-size: var(--fs-14); flex-direction: row; text-align: left; }
 }
 
 @media (prefers-reduced-motion: reduce) {

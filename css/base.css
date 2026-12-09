@@ -13,7 +13,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 17px;
+  font-size: var(--fs-18);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -39,13 +39,13 @@ h1, h2, h3 { font-weight: 400; }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  padding: 10px 16px; border-radius: 8px; background: var(--ink); color: var(--bg);
+  padding: 10px 16px; border-radius: var(--r-small); background: var(--ink); color: var(--bg);
 }
 .skip-link:focus { top: 12px; color: var(--bg); }
 
 /* ---------- type helpers ---------- */
 .display { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; line-height: 1; }
-.eyebrow { font-size: 15px; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 14px; }
+.eyebrow { font-size: var(--fs-14); letter-spacing: 0.04em; color: var(--muted); margin-bottom: 14px; }
 
 /* ---------- header ---------- */
 .site-header {
@@ -53,9 +53,9 @@ h1, h2, h3 { font-weight: 400; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 36px var(--nav-gutter) 0;
 }
-.wordmark { font-family: var(--serif); font-size: 26px; text-decoration: none; }
+.wordmark { font-family: var(--serif); font-size: var(--fs-26); text-decoration: none; }
 .header-right { display: flex; align-items: center; gap: 36px; }
-.nav-links { display: flex; gap: 36px; font-size: 15px; }
+.nav-links { display: flex; gap: 36px; font-size: var(--fs-16); }
 .nav-links a { position: relative; text-decoration: none; padding: 10px 0; }
 /* the underline draws in from the left on hover and for the current page, and slides out to the right when it leaves */
 @media (min-width: 701px) {
@@ -83,7 +83,7 @@ h1, h2, h3 { font-weight: 400; }
 /* ---------- footer ---------- */
 .site-footer {
   display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  padding: 28px var(--nav-gutter) 36px; font-size: 14px; color: var(--muted);
+  padding: 28px var(--nav-gutter) 36px; font-size: var(--fs-14); color: var(--muted);
 }
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--accent-strong); text-decoration: underline; }
@@ -93,7 +93,7 @@ h1, h2, h3 { font-weight: 400; }
 .btn {
   display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px;
   border-radius: 999px; border: 1.5px solid var(--ink);
-  font-size: 16px; font-weight: 500; text-decoration: none; color: var(--ink); background: transparent;
+  font-size: var(--fs-16); font-weight: 500; text-decoration: none; color: var(--ink); background: transparent;
   transition: transform 0.2s ease, background-color 0.2s ease;
 }
 .btn:hover { transform: translateY(-2px); color: var(--ink); }
@@ -101,7 +101,7 @@ h1, h2, h3 { font-weight: 400; }
 .btn--solid:hover { color: var(--bg); }
 
 .chip {
-  font: inherit; font-size: 15px; padding: 9px 20px; border-radius: 999px;
+  font: inherit; font-size: var(--fs-14); padding: 9px 20px; border-radius: 999px;
   border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
 }
 .chip:hover { border-color: var(--ink); }
@@ -112,7 +112,7 @@ h1, h2, h3 { font-weight: 400; }
    If the file is missing, the img removes itself and the label shows. */
 .ph { position: relative; background: var(--surface); display: grid; place-items: center; overflow: hidden; }
 .ph::before {
-  content: attr(data-label); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+  content: attr(data-label); font-size: var(--fs-12); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
 }
 .ph > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -147,6 +147,7 @@ h1, h2, h3 { font-weight: 400; }
 /* a wider, invisible strip so the thin track is easy to click, and the rose/owl easy to grab */
 .scroll-track::before { content: ""; position: absolute; top: -10px; bottom: -10px; left: -14px; right: -14px; }
 .scroll-thumb { cursor: grab; }
+.scroll-track.is-idle { opacity: 0; pointer-events: none; }
 .is-dragging-scroll, .is-dragging-scroll * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
 .scroll-thumb .tilt { transition: scale 0.25s ease; }
 .scroll-thumb:hover .tilt, .is-dragging-scroll .scroll-thumb .tilt { scale: 1.12; }

@@ -3,6 +3,22 @@
    Light theme is the default; [data-theme="dark"] overrides it.
    ========================================================================== */
 :root {
+  /* corner shapes: small controls, cards and media, pills/circles (paper objects like the postcard keep their own) */
+  --r-small: 8px;
+  --r-card: 20px;
+  --r-pill: 999px;
+  /* type scale: every text size on the site comes from this list */
+  --fs-12: 12px;   /* small capitals labels, credits */
+  --fs-14: 14px;   /* meta, captions, footer */
+  --fs-16: 16px;   /* secondary body, links, nav */
+  --fs-18: 18px;   /* body */
+  --fs-22: 22px;   /* summaries, tagline, small serif */
+  --fs-26: 26px;   /* serif card titles, wordmark */
+  --fs-30: 30px;   /* serif subheads, lead lines */
+  --fs-44: 44px;   /* serif section heads, big numbers */
+  --fs-display: clamp(52px, 7vw, 88px);         /* page titles */
+  --fs-display-lg: clamp(64px, 9vw, 132px);     /* contact, next project */
+  --fs-hero: clamp(84px, 14.7vw, 212px);        /* the name on the home page */
   color-scheme: light;
 
   --bg: #faf7f2;

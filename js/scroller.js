@@ -32,7 +32,7 @@
   let anim = 0, target = 0;
   const root = document.documentElement;
   function stop() { if (anim) { cancelAnimationFrame(anim); anim = 0; } root.classList.remove("is-gliding"); }
-  function smoothScrollTo(y, ms, done) {
+  function smoothScrollTo(y, ms, done, curve) {
     stop();
     const from = window.scrollY, to = Math.min(Math.max(y, 0), maxScroll()), d = to - from;
     target = to;
@@ -42,7 +42,7 @@
     root.classList.add("is-gliding");             // touch snapping waits until the glide is over
     const step = (now) => {
       const t = Math.min(1, (now - t0) / dur);
-      jump(from + d * ease(t));
+      jump(from + d * (curve || ease)(t));
       if (t < 1) anim = requestAnimationFrame(step);
       else { anim = 0; root.classList.remove("is-gliding"); if (done) done(); }
     };
@@ -69,6 +69,7 @@
 
   function update() {
     const max = maxScroll();
+    track.classList.toggle("is-idle", max < 4);      // nothing to scroll: hide the rose/owl
     const p = max ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
     const room = Math.max(track.clientHeight - THUMB, 0);
     thumb.style.transform = `translate3d(-50%, ${(p * room).toFixed(1)}px, 0)`;

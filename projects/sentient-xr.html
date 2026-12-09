@@ -53,7 +53,6 @@
     <div class="cs-body">
       <p class="cs-lead">A zero-install, city-scale WebXR augmented reality system that shows live environmental sensor data as particle fields anchored to real places, so people can see and stand inside the atmosphere without downloading an app.</p>
       <p class="cs-text">The vision: make environmental data understandable and physically experienced at city scale. Instead of checking a weather app, you walk through the current state of the air, rendered at real GPS coordinates in your browser.</p>
-      <div class="cs-figure ph" data-label="Overview image"><img src="../assets/images/projects/sentient-xr/overview.jpg" alt="" loading="lazy" decoding="async"></div>
     </div>
   </section>
 
@@ -69,7 +68,7 @@
   <section class="cs-section" aria-labelledby="role">
     <h2 id="role">My role</h2>
     <ul class="cs-list">
-      <li>Developed and shipped the XR, AR and WebXR builds in C#, TypeScript, Unity and Three.js, from immersive data visualization to digital twins.</li>
+      <li>Developed and shipped the XR, AR and WebXR builds in C#, TypeScript, Unity and Three.js, from 3D data visualization to digital twins.</li>
       <li>Built the real-time pipeline that connects AWS APIs and environmental sensor networks to the AR camera view across web, iPad and Android.</li>
       <li>Optimized rendering and data handling through profiling, shader work and image-processing improvements, holding 45&ndash;60 FPS.</li>
       <li>Worked with researchers, designers and domain experts to turn ambiguous requirements into working prototypes, and resolved 50+ technical issues.</li>
@@ -93,22 +92,22 @@
 
   <section class="cs-section cs-stack-sec" aria-labelledby="stack">
     <h2 id="stack">Tools and tech stack</h2>
-    <ul class="cs-stack">
-      <li><span class="cs-logo ph" data-label="Logo"><img src="../assets/icons/stack/unity.svg" alt="" loading="lazy" decoding="async"></span><span>Unity</span></li>
-      <li><span class="cs-logo ph" data-label="Logo"><img src="../assets/icons/stack/needle-engine.svg" alt="" loading="lazy" decoding="async"></span><span>Needle Engine</span></li>
-      <li><span class="cs-logo ph" data-label="Logo"><img src="../assets/icons/stack/three-js-webgl.svg" alt="" loading="lazy" decoding="async"></span><span>Three.js / WebGL</span></li>
-      <li><span class="cs-logo ph" data-label="Logo"><img src="../assets/icons/stack/webxr-device-api.svg" alt="" loading="lazy" decoding="async"></span><span>WebXR Device API</span></li>
-      <li><span class="cs-logo ph" data-label="Logo"><img src="../assets/icons/stack/aws-lambda.svg" alt="" loading="lazy" decoding="async"></span><span>AWS Lambda</span></li>
-      <li><span class="cs-logo ph" data-label="Logo"><img src="../assets/icons/stack/amazon-s3.svg" alt="" loading="lazy" decoding="async"></span><span>Amazon S3</span></li>
-      <li><span class="cs-logo ph" data-label="Logo"><img src="../assets/icons/stack/ambient-weather-network.svg" alt="" loading="lazy" decoding="async"></span><span>Ambient Weather Network</span></li>
+    <ul class="cs-stack tool-pile">
+      <li class="tool"><span class="icon-slot tool-logo" data-label="Un"><img src="../assets/icons/tools/unity.svg" alt="" data-fallback="../assets/icons/tools/unity.png"></span><span class="tool-name">Unity</span></li>
+      <li class="tool"><span class="icon-slot tool-logo" data-label="NE"><img src="../assets/icons/tools/needle-engine.svg" alt="" data-fallback="../assets/icons/tools/needle-engine.png"></span><span class="tool-name">Needle Engine</span></li>
+      <li class="tool"><span class="icon-slot tool-logo" data-label="TW"><img src="../assets/icons/tools/threejs.svg" alt="" data-fallback="../assets/icons/tools/threejs.png"></span><span class="tool-name">Three.js / WebGL</span></li>
+      <li class="tool"><span class="icon-slot tool-logo" data-label="WD"><img src="../assets/icons/tools/webxr.svg" alt="" data-fallback="../assets/icons/tools/webxr.png"></span><span class="tool-name">WebXR Device API</span></li>
+      <li class="tool"><span class="icon-slot tool-logo" data-label="AL"><img src="../assets/icons/tools/aws-lambda.svg" alt="" data-fallback="../assets/icons/tools/aws-lambda.png"></span><span class="tool-name">AWS Lambda</span></li>
+      <li class="tool"><span class="icon-slot tool-logo" data-label="AS"><img src="../assets/icons/tools/aws-s3.svg" alt="" data-fallback="../assets/icons/tools/aws-s3.png"></span><span class="tool-name">Amazon S3</span></li>
+      <li class="tool"><span class="icon-slot tool-logo" data-label="AW"><img src="../assets/icons/tools/ambient-weather-network.svg" alt="" data-fallback="../assets/icons/tools/ambient-weather-network.png"></span><span class="tool-name">Ambient Weather Network</span></li>
     </ul>
 </section>
 
   <section class="cs-section" aria-labelledby="challenges">
     <h2 id="challenges">Challenges</h2>
     <div class="cs-cards">
-      <div class="cs-card"><h3>Cross-platform AR</h3><small>What we did</small><p>iOS Safari does not yet support WebXR AR sessions, which excludes roughly half of US smartphone users. We built a 3D fallback and named cross-platform parity as a priority for future work.</p></div>
-      <div class="cs-card"><h3>Rendering vs. accessibility</h3><small>What we did</small><p>On entry-level Android hardware, frame rate dropped to 21 FPS under heavy particle load. We treated the particle budget as an accessibility decision and chose graceful degradation over excluding lower-end devices.</p></div>
+      <div class="cs-card"><h3>Cross-platform AR</h3><p>iOS Safari does not yet support WebXR AR sessions, which excludes roughly half of US smartphone users. We built a 3D fallback and named cross-platform parity as a priority for future work.</p></div>
+      <div class="cs-card"><h3>Rendering vs. accessibility</h3><p>On entry-level Android hardware, frame rate dropped to 21 FPS under heavy particle load. We treated the particle budget as an accessibility decision and chose graceful degradation over excluding lower-end devices.</p></div>
     </div>
   </section>
 
@@ -127,16 +126,16 @@
 
   <section class="cs-gallery" aria-labelledby="gallery">
     <div class="cs-gallery-head"><h2 id="gallery">Gallery</h2></div>
-    <div class="band" data-dir="../assets/images/projects/sentient-xr/gallery/" data-count="12" role="img" aria-label="Photo gallery for Sentient XR"></div>
+    <div class="band" data-dir="../assets/images/projects/sentient-xr/gallery/" data-count="6" role="img" aria-label="Photo gallery for Sentient XR"></div>
   </section>
 
-  <a class="cs-next" href="playground.html"><small>Next project</small><strong>The Playground →</strong></a>
+  <a class="cs-next" href="illumina-vr.html"><small>Next project</small><strong>Illumina VR →</strong></a>
 </main>
 <footer class="site-footer">
   <span>&copy; 2026 Janki Patel</span>
   <div class="footer-links">
     <a class="footer-icon" href="https://linkedin.com/in/janki1028" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><span class="icon-slot" data-label="in"><img src="../assets/icons/linkedin.svg" alt="" data-fallback="../assets/icons/linkedin.png"></span></a>
-    <a class="footer-icon" href="https://mail.google.com/mail/?view=cm&fs=1&to=your@email.com" target="_blank" rel="noopener noreferrer" aria-label="Gmail (opens in a new tab)" title="Gmail"><span class="icon-slot" data-label="@"><img src="../assets/icons/gmail.svg" alt="" data-fallback="../assets/icons/gmail.png"></span></a>
+    <a class="footer-icon" href="https://mail.google.com/mail/?view=cm&fs=1&to=jankipatel1028@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Gmail (opens in a new tab)" title="Gmail"><span class="icon-slot" data-label="@"><img src="../assets/icons/gmail.svg" alt="" data-fallback="../assets/icons/gmail.png"></span></a>
   </div>
 </footer>
 <script src="../js/images.js" defer></script>
