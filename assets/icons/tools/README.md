@@ -50,3 +50,7 @@ Square, transparent background, about 128x128 or larger.
 - `unreal-engine.svg`: Unreal Engine, Unreal Engine 5, Unreal Engine 5.7
 - `unsplash-api.svg`: Unsplash API
 - `webxr.svg`: WebXR Device API
+- `vite.svg`: Vite
+- `open-meteo-api.svg`: Open-Meteo API
+- `windows-task-scheduler.svg`: Windows Task Scheduler
+- `vercel.svg`: Vercel
