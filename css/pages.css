@@ -174,9 +174,9 @@ body:not(.home-page) .site-header.is-stuck {
 .postcard-foot { margin-top: auto; padding-top: 32px; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
 
 /* autograph slot: drop a transparent PNG of your signature at assets/images/signature.png */
-.signature { position: relative; width: 190px; height: 70px; display: grid; place-items: center; border: 1px dashed var(--card-line); border-radius: 4px; }
-.signature::before { content: attr(data-label); font-size: var(--fs-12); letter-spacing: 0.12em; text-transform: uppercase; color: var(--card-muted); }
-.signature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--card-bg); }
+.signature { position: relative; width: 140px; height: 56px; display: grid; place-items: center start; }
+.signature::before { content: none; }
+.signature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left center; }
 [data-theme="dark"] .signature > img { filter: invert(1); }
 
 .address { list-style: none; margin: 0; padding: 0; width: min(100%, 250px); font-size: var(--fs-16); }
@@ -625,3 +625,51 @@ body.son-page {
 .mosaic-tile:hover img { transform: scale(1.04); }
 @media (max-width: 700px) { .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .mosaic-tile img { transition: none; } }
+
+/* a gallery row that shows each photo whole (no cropping): every photo gets the same height,
+   and its width follows its own shape. Set each photo's shape on its tile: style="--ar: width / height" */
+.mosaic.mosaic--fit { display: flex; align-items: flex-start; }
+.mosaic-rows { display: flex; flex-direction: column; gap: 14px; }
+@media (max-width: 700px) { .mosaic-rows { gap: 10px; } }
+.mosaic--fit .mosaic-tile { flex: var(--ar) 1 0; min-width: 0; aspect-ratio: var(--ar); }
+.mosaic--fit .mosaic-tile img { object-fit: contain; }
+
+/* the three-image row, showing each image whole (no cropping): same height, width follows each image's shape */
+.cs-strip.cs-strip--fit { display: flex; align-items: flex-start; }
+.cs-strip--fit .cs-strip-img { flex: var(--ar) 1 0; min-width: 0; aspect-ratio: var(--ar); }
+@media (max-width: 700px) { .cs-strip.cs-strip--fit { flex-direction: column; } .cs-strip--fit .cs-strip-img { flex: none; width: 100%; } }
+
+/* YouTube preview: the video's thumbnail with a play button; the player loads on click (js/youtube.js) */
+.cs-hero.yt { position: relative; }
+.yt-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #0d0f14; cursor: pointer; display: block; }
+.yt-play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.3s ease; }
+.yt-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); transition: transform 0.25s ease; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35)); }
+.yt-play:hover img, .yt-play:focus-visible img { transform: scale(1.02); filter: brightness(0.9); }
+.yt-play:hover .yt-icon, .yt-play:focus-visible .yt-icon { transform: translate(-50%, -50%) scale(1.1); }
+.yt-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* Self-hosted video (TwinXR) */
+.cs-video { position: relative; }
+.cs-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; display: block; }
+.cs-section .cs-video { margin-top: 0; }
+
+/* yellow heart before the autograph */
+.sig-row { display: flex; align-items: center; gap: 10px; }
+.sig-heart { width: 18px; height: 17px; flex: none; fill: #F2B84B; }
+
+/* postcard portrait: keep the face in view when the frame is wide (phones) */
+.postcard-photo > img { object-position: 50% 12%; }
+
+/* little location stamp in the polaroid's bottom margin */
+.pol-loc { position: absolute; right: 10px; bottom: 12px; display: inline-flex; align-items: center; gap: 4px; max-width: calc(100% - 20px);
+  padding: 2px 6px; border: 1px solid currentColor; border-radius: 3px; color: #a0453a; opacity: .82;
+  font-size: 9px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; line-height: 1.3; white-space: nowrap;
+  transform: rotate(-3deg); pointer-events: none; }
+.pol-loc svg { width: 7px; height: 10px; flex: none; fill: currentColor; }
+[data-theme="dark"] .pol-loc { color: #b9acff; }
+@media (max-width: 700px) { .pol-loc { font-size: 8px; letter-spacing: .06em; padding: 2px 5px; white-space: normal; text-align: left; } }
+
+/* postcard handwriting (Patrick Hand, SIL OFL, self-hosted) */
+@font-face { font-family: "Patrick Hand"; src: url("../assets/fonts/patrick-hand.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+.postcard .body { font-family: "Patrick Hand", "Comic Sans MS", cursive; font-size: 21px; line-height: 1.45; }
+.sig-row { justify-content: flex-end; }

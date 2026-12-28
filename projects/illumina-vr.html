@@ -7,7 +7,7 @@
 <meta name="description" content="An interactive Unreal Engine 5 VR experience that previews a possible educational archive of stained glass history.">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L0vLn8XIhZDRpUTTY1UAx1QXcjI+GWsI21G0WB/5Mg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L0vLn8XIhZDRpUTTY1UAx1QXcjI+GWsI21G0WB/5Mg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta property="og:type" content="website">
@@ -46,7 +46,7 @@
     <div><dt>Status</dt><dd>Premiered June 14, 2025, Mesa Contemporary Arts Museum</dd></div>
   </dl>
 
-  <div class="cs-hero cs-hero--video ph" data-label="Video"><iframe src="https://www.youtube-nocookie.com/embed/my_jHIKWIJ0?rel=0" title="Illumina VR: full journey" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="cs-hero cs-hero--video yt" data-yt="my_jHIKWIJ0" data-title="Illumina VR: full journey"><button class="yt-play" type="button" aria-label="Play video: Illumina VR: full journey"><img src="https://i.ytimg.com/vi/my_jHIKWIJ0/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/my_jHIKWIJ0/hqdefault.jpg" alt="" decoding="async"><span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></button></div>
 
   <section class="cs-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
@@ -115,7 +115,6 @@
     <div>
       <div class="cs-stats">
         <div><strong>Premiere</strong><span>Shown at the Mesa Contemporary Arts Museum (Mesa Arts Center), June 14, 2025</span></div>
-        <div><strong>6</strong><span>Historical glass chemicals to experiment with</span></div>
       </div>
       <p class="cs-links">Links: <a href="https://www.youtube.com/watch?v=my_jHIKWIJ0" rel="noopener noreferrer">Full journey video</a> · <a href="https://www.youtube.com/watch?v=SGkg0T75Snw" rel="noopener noreferrer">At the museum premiere</a></p>
     </div>
@@ -123,13 +122,19 @@
 
   <section class="cs-gallery" aria-labelledby="gallery">
     <div class="cs-gallery-head"><h2 id="gallery">Gallery</h2></div>
-    <div class="mosaic" role="group" aria-label="Photos from Illumina VR">
-      <figure class="mosaic-tile ph" data-label="Photo"><img src="../assets/images/projects/illumina-vr/gallery/01.jpg" alt="The stained glass window up close, its coloured panes glowing" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo"><img src="../assets/images/projects/illumina-vr/gallery/08.jpg" alt="Sunlight through the trees in the forest outside the ruins" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo"><img src="../assets/images/projects/illumina-vr/gallery/04.jpg" alt="The six element pedestals lit beneath the window" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo"><img src="../assets/images/projects/illumina-vr/gallery/06.jpg" alt="3D model of the element pedestals" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo"><img src="../assets/images/projects/illumina-vr/gallery/02.jpg" alt="Coloured light beams from the window cutting across the dark chamber" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo"><img src="../assets/images/projects/illumina-vr/gallery/05.jpg" alt="The stone ruins wall in soft daylight" loading="lazy" decoding="async"></figure>
+    <div class="mosaic-rows" role="group" aria-label="Photos from Illumina VR">
+      <div class="mosaic mosaic--fit">
+        <figure class="mosaic-tile ph" data-label="Photo 1" style="--ar:2.0243"><img src="../assets/images/projects/illumina-vr/gallery/01.jpg" alt="The stained glass window up close, its coloured panes glowing" loading="lazy" decoding="async"></figure>
+        <figure class="mosaic-tile ph" data-label="Photo 2" style="--ar:1.996"><img src="../assets/images/projects/illumina-vr/gallery/08.jpg" alt="Sunlight through the trees in the forest outside the ruins" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="mosaic mosaic--fit">
+        <figure class="mosaic-tile ph" data-label="Photo 3" style="--ar:1.6077"><img src="../assets/images/projects/illumina-vr/gallery/04.jpg" alt="The six element pedestals lit beneath the window" loading="lazy" decoding="async"></figure>
+        <figure class="mosaic-tile ph" data-label="Photo 4" style="--ar:1.8792"><img src="../assets/images/projects/illumina-vr/gallery/06.jpg" alt="3D model of the element pedestals" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="mosaic mosaic--fit">
+        <figure class="mosaic-tile ph" data-label="Photo 5" style="--ar:1.6726"><img src="../assets/images/projects/illumina-vr/gallery/02.jpg" alt="Coloured light beams from the window cutting across the dark chamber" loading="lazy" decoding="async"></figure>
+        <figure class="mosaic-tile ph" data-label="Photo 6" style="--ar:1.6181"><img src="../assets/images/projects/illumina-vr/gallery/05.jpg" alt="The stone ruins wall in soft daylight" loading="lazy" decoding="async"></figure>
+      </div>
     </div>
   </section>
 
@@ -143,6 +148,7 @@
   </div>
 </footer>
 <script src="../js/images.js" defer></script>
+<script src="../js/youtube.js" defer></script>
 <script src="../js/theme.js" defer></script>
 <script src="../js/cursor.js" defer></script>
 <script src="../js/scroller.js" defer></script>

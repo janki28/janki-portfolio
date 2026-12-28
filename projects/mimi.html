@@ -7,7 +7,7 @@
 <meta name="description" content="A motion-capture film and virtual performance of the once-banned Taiwanese song Rainy Night Flower.">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="color-scheme" content="light dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L0vLn8XIhZDRpUTTY1UAx1QXcjI+GWsI21G0WB/5Mg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-L0vLn8XIhZDRpUTTY1UAx1QXcjI+GWsI21G0WB/5Mg4='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com https://commons.wikimedia.org https://upload.wikimedia.org https://thumb.wikimedia.org; connect-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta property="og:type" content="website">
@@ -46,7 +46,7 @@
     <div><dt>Status</dt><dd>Complete · film</dd></div>
   </dl>
 
-  <div class="cs-hero cs-hero--video ph" data-label="Film"><iframe src="https://www.youtube-nocookie.com/embed/WgJ4So_zz2k?rel=0" title="Mimi: motion-capture film" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+  <div class="cs-hero cs-hero--video yt" data-yt="WgJ4So_zz2k" data-title="Mimi: motion-capture film"><button class="yt-play" type="button" aria-label="Play video: Mimi: motion-capture film"><img src="https://i.ytimg.com/vi/WgJ4So_zz2k/maxresdefault.jpg" data-fallback="https://i.ytimg.com/vi/WgJ4So_zz2k/hqdefault.jpg" alt="" decoding="async"><span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6C12.8 47.7 34 47.7 34 47.7s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg></span></button></div>
 
   <section class="cs-section" aria-labelledby="overview">
     <h2 id="overview">Overview</h2>
@@ -67,10 +67,10 @@
     </ul>
   </section>
 
-  <div class="cs-strip" role="group" aria-label="Project images">
-    <div class="cs-strip-img ph" data-label="Image 1"><img src="../assets/images/projects/mimi/strip-1.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="cs-strip-img ph" data-label="Image 2"><img src="../assets/images/projects/mimi/strip-2.jpg" alt="" loading="lazy" decoding="async"></div>
-    <div class="cs-strip-img ph" data-label="Image 3"><img src="../assets/images/projects/mimi/strip-3.jpg" alt="" loading="lazy" decoding="async"></div>
+  <div class="cs-strip cs-strip--fit" role="group" aria-label="Project images">
+    <div class="cs-strip-img ph" data-label="Image 1" style="--ar:1.7972"><img src="../assets/images/projects/mimi/strip-1.jpg" alt="The team running a motion-capture session in the studio" loading="lazy" decoding="async"></div>
+    <div class="cs-strip-img ph" data-label="Image 2" style="--ar:1.7722"><img src="../assets/images/projects/mimi/strip-2.jpg" alt="Working on the motion-capture data at the computer" loading="lazy" decoding="async"></div>
+    <div class="cs-strip-img ph" data-label="Image 3" style="--ar:1.8111"><img src="../assets/images/projects/mimi/strip-3.jpg" alt="Mimi performing on a stage with a drum kit in the 3D scene" loading="lazy" decoding="async"></div>
   </div>
 
   <section class="cs-section" aria-labelledby="tech">
@@ -115,13 +115,19 @@
 
   <section class="cs-gallery" aria-labelledby="gallery">
     <div class="cs-gallery-head"><h2 id="gallery">Gallery</h2></div>
-    <div class="mosaic" role="group" aria-label="Photos from Mimi">
-      <figure class="mosaic-tile ph" data-label="Photo 1"><img src="../assets/images/projects/mimi/gallery/01.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo 2"><img src="../assets/images/projects/mimi/gallery/02.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo 3"><img src="../assets/images/projects/mimi/gallery/03.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo 4"><img src="../assets/images/projects/mimi/gallery/04.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo 5"><img src="../assets/images/projects/mimi/gallery/05.jpg" alt="" loading="lazy" decoding="async"></figure>
-      <figure class="mosaic-tile ph" data-label="Photo 6"><img src="../assets/images/projects/mimi/gallery/06.jpg" alt="" loading="lazy" decoding="async"></figure>
+    <div class="mosaic-rows" role="group" aria-label="Photos from Mimi">
+      <div class="mosaic mosaic--fit">
+        <figure class="mosaic-tile ph" data-label="Photo 1" style="--ar:1.7812"><img src="../assets/images/projects/mimi/gallery/01.jpg" alt="Close-up of Mimi, the digital character, on stage" loading="lazy" decoding="async"></figure>
+        <figure class="mosaic-tile ph" data-label="Photo 2" style="--ar:0.9036"><img src="../assets/images/projects/mimi/gallery/02.jpg" alt="A performer in a motion-capture suit in the studio" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="mosaic mosaic--fit">
+        <figure class="mosaic-tile ph" data-label="Photo 3" style="--ar:1.8018"><img src="../assets/images/projects/mimi/gallery/03.jpg" alt="Mimi reaching up in a misty forest" loading="lazy" decoding="async"></figure>
+        <figure class="mosaic-tile ph" data-label="Photo 4" style="--ar:1.7949"><img src="../assets/images/projects/mimi/gallery/04.jpg" alt="A field of pink and orange flowers in the film" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="mosaic mosaic--fit">
+        <figure class="mosaic-tile ph" data-label="Photo 5" style="--ar:1.7903"><img src="../assets/images/projects/mimi/gallery/05.jpg" alt="Flowering shrubs beneath tall trees in the film&rsquo;s forest" loading="lazy" decoding="async"></figure>
+        <figure class="mosaic-tile ph" data-label="Photo 6" style="--ar:1.7857"><img src="../assets/images/projects/mimi/gallery/06.jpg" alt="Mimi in silhouette against a warm light" loading="lazy" decoding="async"></figure>
+      </div>
     </div>
   </section>
 
@@ -135,6 +141,7 @@
   </div>
 </footer>
 <script src="../js/images.js" defer></script>
+<script src="../js/youtube.js" defer></script>
 <script src="../js/theme.js" defer></script>
 <script src="../js/cursor.js" defer></script>
 <script src="../js/scroller.js" defer></script>
