@@ -673,3 +673,8 @@ body.son-page {
 @font-face { font-family: "Patrick Hand"; src: url("../assets/fonts/patrick-hand.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 .postcard .body { font-family: "Patrick Hand", "Comic Sans MS", cursive; font-size: 21px; line-height: 1.45; }
 .sig-row { justify-content: flex-end; }
+
+/* LinkedIn + email icons are dark ink; flip them light in dark mode */
+[data-theme="dark"] .icon-slot > img[src$="icons/linkedin.svg"], [data-theme="dark"] .icon-slot > img[src$="icons/gmail.svg"] { filter: invert(1) brightness(0.92); }
+.contact-btn .icon-slot > img { filter: invert(1) brightness(1.05); }
+[data-theme="dark"] .contact-btn .icon-slot > img { filter: none; }
