@@ -678,3 +678,13 @@ body.son-page {
 [data-theme="dark"] .icon-slot > img[src$="icons/linkedin.svg"], [data-theme="dark"] .icon-slot > img[src$="icons/gmail.svg"] { filter: invert(1) brightness(0.92); }
 .contact-btn .icon-slot > img { filter: invert(1) brightness(1.05); }
 [data-theme="dark"] .contact-btn .icon-slot > img { filter: none; }
+
+/* Sonorium gallery only: every image has a caption */
+.son-page .mosaic--fit .son-fig { aspect-ratio: auto; overflow: visible; background: none; border-radius: 0; }
+.son-page .son-shot { position: relative; aspect-ratio: var(--ar); overflow: hidden; border-radius: var(--r-card); background: var(--surface); }
+.son-page .son-shot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.son-page .son-fig figcaption { margin-top: 8px; font-size: var(--fs-14); line-height: 1.4; color: var(--muted); }
+@media (max-width: 700px) { .son-page .son-fig figcaption { font-size: 12px; margin-top: 6px; } }
+@media (max-width: 700px) { .son-page .mosaic--fit:has(> :nth-child(4)) { flex-wrap: wrap; row-gap: 14px; } .son-page .mosaic--fit:has(> :nth-child(4)) > .son-fig { flex: 1 1 calc(50% - 6px); } }
+@media (max-width: 700px) { .son-page .mosaic--fit:has(> :nth-child(5)) > .son-fig { flex: 1 1 calc(33.333% - 8px); } }
+
